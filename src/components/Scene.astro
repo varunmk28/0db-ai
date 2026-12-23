@@ -1,0 +1,21 @@
+---
+// A section that shares the screen with a 3D form
+interface Props {
+  form: string; title: string; label?: string; text?: string; id?: string; badge?: string;
+  tone?: 'light' | 'dark'; at?: 'left' | 'right';
+}
+const { form, title, label, text, id, badge, tone = 'light', at = 'right' } = Astro.props;
+---
+<section class="sec scene" id={id} data-form={form} data-at={at} data-tone={tone} data-drag>
+  <div class="wrap">
+    <div class="spot"></div>
+    <div class:list={['half', at === 'left' && 'rt']}>
+      {label && <p class="tag">{label}</p>}
+      <h2 data-kinetic set:html={title} />
+      {badge && <p class="badge">{badge}</p>}
+      {text && <p class="lede">{text}</p>}
+      <slot />
+    </div>
+  </div>
+  <slot name="pins" />
+</section>

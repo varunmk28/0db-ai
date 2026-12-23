@@ -1,0 +1,99 @@
+---
+import '../styles/global.css';
+import { ClientRouter } from 'astro:transitions';
+interface Props { title: string; description: string; tone?: 'light' | 'dark' }
+const { title, description, tone = 'light' } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const nav = [
+  ['Components', '/platform'], ['Security & Compliance', '/security'], ['Workflow Orchestration', '/workflow-orchestration'],
+  ['How We Work', '/how-we-work'], ['About', '/about'],
+];
+const foot: [string, [string, string][]][] = [
+  ['Build', [['Components', '/platform'], ['Data Matrix', '/data-matrix'], ['Agentic AI Harness', '/agentic-ai-harness'], ['Workflow Orchestration', '/workflow-orchestration']]],
+  ['Trust', [['Security & Compliance', '/security'], ['Proof', '/proof']]],
+  ['Company', [['How We Work', '/how-we-work'], ['Industries', '/industries'], ['About', '/about'], ['Contact', '/contact']]],
+];
+const url = new URL(path, Astro.site);
+const og = new URL('/og.jpg', Astro.site);
+---
+<!doctype html>
+<html lang="en" data-tone={tone}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={url} />
+  <link rel="icon" href="/icon-light.png" media="(prefers-color-scheme: light)" />
+  <link rel="icon" href="/icon-dark.png" media="(prefers-color-scheme: dark)" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="theme-color" content={tone === 'dark' ? '#04282b' : '#dfdee6'} />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={url} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={og} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={og} />
+  <ClientRouter />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div id="stage" aria-hidden="true" transition:persist="stage"><canvas></canvas></div>
+
+  <header class="top">
+    <div class="bar">
+      <a class="logo" href="/" aria-label="0DB ZeroDecibels, home">
+        <svg viewBox="0 0 30 30" aria-hidden="true">
+          <rect class="loud" x="3" y="3" width="24" height="24" rx="7" />
+          <rect class="rest" x="3" y="3" width="24" height="24" rx="7" />
+          <circle class="dot" cx="15" cy="15" r="4" />
+        </svg>
+        <span class="db" aria-hidden="true"><b>0</b>DB</span>
+        <span class="full" aria-hidden="true">ZeroDecibels</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        {nav.map(([t, h]) => <a href={h} aria-current={path === h ? 'page' : undefined}>{t}</a>)}
+      </nav>
+      <a class="btn" href="/contact">Start a Conversation</a>
+      <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+    </div>
+  </header>
+  <div class="menu" id="menu" data-lenis-prevent>
+    <nav aria-label="Menu">{nav.map(([t, h]) => <a href={h}>{t}</a>)}</nav>
+    <a class="btn" href="/contact">Start a Conversation</a>
+  </div>
+
+  <main id="main" tabindex="-1"><slot /></main>
+
+  <footer class="foot cover on-dark">
+    <div class="wrap">
+      <div class="cols">
+        <div>
+          <p class="mark"><a href="/">0DB AI</a></p>
+          <p>ZeroDecibels</p>
+          <p class="muted">by Ingenia AI, Inc.</p>
+          <p class="muted">3001 Bishop Dr, #300, San Ramon, CA 94583</p>
+        </div>
+        {foot.map(([t, links]) => (
+          <div><h2>{t}</h2><ul>{links.map(([l, h]) => <li><a href={h}>{l}</a></li>)}</ul></div>
+        ))}
+      </div>
+      <div class="legal">
+        <p>© 2026 Ingenia AI, Inc. All rights reserved.</p>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Use</a>
+        <a href="/responsible-ai">Responsible AI Statement</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="lb">
+    <button type="button" aria-label="Close video"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" /></svg></button>
+    <video controls playsinline preload="none"></video>
+  </dialog>
+  <script>import '../scripts/main.js';</script>
+</body>
+</html>

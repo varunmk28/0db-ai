@@ -1,0 +1,54 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import Agents from '../components/Agents.astro';
+import More from '../components/More.astro';
+import End from '../components/End.astro';
+import { industries } from '../data';
+---
+<Layout title="Industries | 0DB AI" description="Four industries where accuracy and privacy decide the outcome: Fintech, Legal & Compliance, Operations and Behavioral Intelligence.">
+  <Hero form="four" label="Industries" title="Four industries where accuracy and privacy decide the outcome." text="One platform under all four, so agents and playbooks travel between them." long />
+
+  <section class="deck" data-cover>
+    {industries.map((d, i) => (
+      <article class="on-light" style={`--i:${i}`}>
+        <div class="ph"><Image src={d.img} alt={d.alt ?? ''} widths={[800, 1200]} sizes="(max-width: 820px) 100vw, 52vw" /></div>
+        <div class="txt">
+          <h2 data-kinetic>{d.name}</h2>
+          <p class="lede">{d.text}</p>
+          <ul class="ticks">{d.items.map((x) => <li>{x}</li>)}</ul>
+          {d.extra && <p class="note">{d.extra}</p>}
+        </div>
+      </article>
+    ))}
+  </section>
+  <section class="cover on-light after" data-cover><div class="wrap"><More href="/proof">See key use-cases</More></div></section>
+
+  <Agents />
+
+  <section class="cover on-dark nda" data-cover><p class="wrap">Proof points are anonymized. Named customer references are available under NDA.</p></section>
+
+  <End title="Tell us the workflow your regulator cares about most." text="We will identify the vertical it starts from, the evidence the audit trail would produce, and how long a first production workflow takes." actions={[['Discuss Your AI Opportunity', '/contact'], ['See How We Build', '/proof']]} />
+</Layout>
+
+<style>
+  /* Each industry slides over the last, on one platform */
+  .deck { position: relative; background: var(--hush); }
+  article { position: sticky; top: 0; height: 100svh; display: grid; grid-template-columns: 1.08fr 1fr; background: var(--foam); color: var(--fg); overflow: clip; }
+  article:nth-child(2) { background: #d3ebe8; } article:nth-child(3) { background: var(--hush); } article:nth-child(4) { background: #c4e8e2; }
+  .txt { align-self: center; padding: 90px var(--pad) 40px clamp(24px, 5vw, 96px); }
+  .lede { max-width: 24em; }
+  .ticks { margin-top: clamp(24px, 5vh, 52px); max-width: 30em; }
+  .ticks li { font-size: clamp(1.1rem, 1.4vw, 1.4rem); font-weight: 600; }
+  .ticks li::before { top: 22px; }
+  .note { margin-top: 22px; }
+  .after { background: #c4e8e2; padding-bottom: 50px; }
+  .nda { padding-bottom: clamp(60px, 9vh, 110px); }
+  .nda p { color: var(--fg2); }
+  @media (max-width: 820px) {
+    article { grid-template-columns: 1fr; grid-template-rows: 36svh 1fr; }
+    .txt { align-self: start; padding: 28px var(--pad); }
+    .ticks { margin-top: 20px; } .ticks li { padding-block: 9px; } .ticks li::before { top: 17px; }
+  }
+</style>

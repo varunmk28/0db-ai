@@ -1,0 +1,9 @@
+---
+interface Props { title: string; text: string; actions: [string, string][]; tone?: 'light' | 'dark' }
+const { title, text, actions, tone = 'light' } = Astro.props;
+---
+<section class="sec end wrap" data-form="hush" data-tone={tone} data-dim={tone === 'dark' ? 0.5 : 0}>
+  <h2 data-kinetic>{title}</h2>
+  <p class="lede">{text}</p>
+  <div class="cta">{actions.map(([t, h], i) => <a class:list={['btn', i > 0 && 'alt']} href={h}>{t}</a>)}</div>
+</section>

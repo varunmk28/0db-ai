@@ -1,0 +1,51 @@
+---
+// Four success stories. Each photo stays put while its story scrolls past.
+import { Image } from 'astro:assets';
+import { cases } from '../data';
+interface Props { label?: string; name?: 'client' | 'about' }
+const { label, name = 'client' } = Astro.props;
+---
+<section class="cases cover on-dark" data-cover>
+  <div class="wrap">
+    <div class="top2">
+      {label && <p class="tag">{label}</p>}
+      <h2 data-kinetic>Success Stories</h2>
+    </div>
+    {cases.map((c) => (
+      <article>
+        <div class="pic"><div class="ph"><Image src={c.img} alt={c.alt ?? ''} widths={[640, 1100]} sizes="(max-width: 820px) 100vw, 42vw" /></div></div>
+        <div class="story">
+          <p class="who">{c[name]}</p>
+          <h3>{c.title}</h3>
+          <dl>
+            <div><dt>Challenge</dt><dd>{c.challenge}</dd></div>
+            <div><dt>Built</dt><dd>{c.built}</dd></div>
+            <div class="res"><dt>Result</dt><dd>{c.result}</dd></div>
+          </dl>
+          <ul class="chips">{c.tags.map((t) => <li>{t}</li>)}</ul>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .cases { padding-block: clamp(88px, 14vh, 170px); }
+  .top2 { margin-bottom: clamp(36px, 7vh, 80px); }
+  article { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(28px, 5vw, 96px); padding-block: clamp(36px, 6vh, 72px); border-top: 1px solid var(--line); }
+  .pic { position: relative; }
+  .ph { position: sticky; top: 100px; height: min(64vh, 620px); border-radius: clamp(18px, 1.8vw, 30px); }
+  .story { padding-block: clamp(0px, 3vh, 40px); }
+  .who { font-weight: 600; color: var(--link); font-size: 1.15rem; }
+  h3 { font: 600 clamp(1.7rem, 3vw, 3.2rem)/1.05 var(--display); letter-spacing: -.025em; margin-top: 8px; }
+  dl { margin: clamp(24px, 4vh, 44px) 0 28px; }
+  dl div { display: grid; grid-template-columns: 7.5em 1fr; gap: 18px; padding: 20px 0; border-top: 1px solid var(--line); }
+  dt { color: var(--fg2); }
+  dd { font-size: 1.15rem; line-height: 1.45; }
+  .res dd { font-size: clamp(1.25rem, 1.6vw, 1.7rem); font-weight: 600; line-height: 1.3; }
+  @media (max-width: 820px) {
+    article { grid-template-columns: 1fr; }
+    .ph { position: relative; top: 0; height: 46svh; }
+    dl div { grid-template-columns: 1fr; gap: 4px; }
+  }
+</style>

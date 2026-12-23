@@ -1,0 +1,54 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import Scene from '../components/Scene.astro';
+import HarnessPins from '../components/HarnessPins.astro';
+import Diary from '../components/Diary.astro';
+import Folds from '../components/Folds.astro';
+import End from '../components/End.astro';
+
+const layers: [string, string[]][] = [
+  ['Agentic AI Harness', ['Specialized models', 'Memory', 'Guardrails', 'Human approval gates']],
+  ['Components', ['Data Matrix', 'Behavioral & Growth AI', 'Assessment Automation AI', 'Core Libraries', 'Secure & Compliant Architecture', 'Messaging Engine', 'Workflow Orchestration']],
+  ['Your intelligence', ['Your data', 'Your rules', 'Your workflows', 'Your fine-tuned models', 'Your institutional learning']],
+];
+const six: [string, string, string][] = [
+  ['Context engineering', 'The right knowledge at the right moment.', 'Give AI the right enterprise knowledge at the right moment: domain data packs, case history, regulatory libraries, monitoring for rule changes, and your past engagements.'],
+  ['Agent orchestration', 'Agents and workflows that run as code.', 'Coordinate specialized agents and deterministic workflows that run as code, identical on every run, with multiple agents working in parallel.'],
+  ['Persistent memory', 'Context kept across long processes.', 'Maintain context across long-running processes. The engagement diary persists, and every confirm or dismiss becomes training data unique to your organization.'],
+  ['Verification', 'Sources, outputs and actions on record.', 'Track sources, outputs, behavior and system activity: recorded reasoning, numbers tracked by source, badged AI actions and full audit logging.'],
+  ['Guardrails and human gates', 'No state change without a human decision.', 'Keep important decisions subject to policy and human control. A plausibility engine blocks output until issues clear; no state change without a recorded human decision.'],
+  ['Secure tool use', 'Governed interfaces to enterprise systems.', 'Allow agents to work with enterprise systems through governed interfaces only, with prompt-injection prevention and every call logged.'],
+];
+---
+<Layout tone="dark" title="Agentic AI Harness | 0DB AI" description="Combine or exchange specialized private models behind one governed harness, with memory, guardrails and human approval gates.">
+  <Hero form="harness" tone="dark" label="Agentic AI Harness" title="The value isn’t the model. It’s the harness around it." long
+    text="Combine or exchange specialized private models behind one governed harness, with memory, guardrails and human approval gates. Frontier models are consulted for generic tasks only, and proprietary data stays inside."
+    actions={[['Book an Architect Session', '/contact'], ['Start an Assessment', '/contact']]}>
+    <p class="note cap">Conceptual diagram</p>
+    <HarnessPins slot="pins" />
+  </Hero>
+
+  <Scene form="layers" tone="dark" label="What is the harness?" title="One harness. Flexible models. Governed execution." text="The Agentic AI Harness coordinates models, context, memory, guardrails and human approval gates. Private models can be swapped or combined behind one harness.">
+    <ul class="layers">
+      {layers.map(([t, l]) => <li><h4>{t}</h4><ul class="chips">{l.map((x) => <li>{x}</li>)}</ul></li>)}
+    </ul>
+    <Diary />
+  </Scene>
+
+  <section class="sec cover on-light" data-cover>
+    <div class="wrap">
+      <div class="head"><p class="tag">What It Includes</p><h2 data-kinetic>Six capabilities, one governed harness.</h2></div>
+      <Folds items={six} />
+    </div>
+  </section>
+
+  <End tone="dark" title="See the harness running in a live deployment." text="A working session with an architect: your workflow, the audit trail, and a clear picture of your deployment." actions={[['Book an Architect Session', '/contact'], ['See the Components', '/platform']]} />
+</Layout>
+
+<style>
+  .cap { margin-top: 26px; }
+  .layers { margin: 40px 0 34px; }
+  .layers > li { display: grid; grid-template-columns: 11em 1fr; gap: 12px 20px; padding: 20px 0; border-top: 1px solid var(--line); }
+  @media (max-width: 1180px) { .layers > li { grid-template-columns: 1fr; } }
+</style>

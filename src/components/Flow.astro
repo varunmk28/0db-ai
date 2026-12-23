@@ -1,0 +1,4 @@
+---
+const { items } = Astro.props as { items: string[] };
+---
+<ul class="flow">{items.map((t, i) => <li style={`--i:${i}`}>{t}{i < items.length - 1 && <i aria-hidden="true"></i>}</li>)}</ul>

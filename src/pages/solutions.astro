@@ -1,0 +1,40 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import End from '../components/End.astro';
+const domains: [string, string, string[]][] = [
+  ['Expert workflow and assessment automation', 'Intake to report for regulated work', ['Compliance', 'Diligence', 'Underwriting']],
+  ['Forensic and multisource data structuring', 'Messy records into risk rankings and plans', ['Turnaround', 'Investigations', 'Claims']],
+  ['Commercial intelligence', 'Customer data into offers and ROI', ['Loyalty', 'Dynamic pricing', 'Sponsorship']],
+  ['Payments and transactions', 'Orchestration, settlement, reconciliation', ['Multi-party payments', 'EV charging']],
+  ['Physical-world traceability', 'IoT, QR and RFID into auditable records', ['Chain of custody', 'Inspections']],
+  ['Messaging and commerce', 'Engage and sell over SMS and WhatsApp', ['Concierge', 'Appointments', 'Real-time offers']],
+];
+const as = ['Custom Private AI platforms', 'AI agents and workflow automation', 'Decision intelligence', 'Data Matrix', 'AI-enabled applications'];
+---
+<Layout title="Solutions | 0DB AI" description="Six capability domains already in production: assessment automation, forensic data structuring, commercial intelligence, payments, physical-world traceability and messaging commerce.">
+  <Hero form="six" label="Solutions" title="AI that runs your expert workflows." text="Six capability domains already in production. Start with one workflow; add the next on the same platform." actions={[['Start an Assessment', '/contact']]} />
+
+  <section class="sec cover on-dark" data-cover>
+    <div class="wrap">
+      <ul class="dom">{domains.map(([t, d, l]) => <li><h2>{t}</h2><div><p>{d}</p><ul class="chips">{l.map((x) => <li>{x}</li>)}</ul></div></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="sec wrap two" data-form="calm" data-tone="light">
+    <h2 data-kinetic>Delivered as</h2>
+    <ul class="ticks as">{as.map((t) => <li>{t}</li>)}</ul>
+  </section>
+
+  <End title="Start with one workflow." text="Tell us the process and the data that must stay in-house. An architect will reply within two business days." actions={[['Start an Assessment', '/contact']]} />
+</Layout>
+
+<style>
+  .dom > li { display: grid; grid-template-columns: 1.3fr 1fr; gap: 14px clamp(24px, 5vw, 96px); padding: clamp(24px, 3.6vh, 42px) 0; border-top: 1px solid var(--line); }
+  .dom h2 { font-size: clamp(1.6rem, 3vw, 3.4rem); --w: 96; transition: --w .7s var(--ease), color .4s; }
+  .dom > li:hover h2 { --w: 110; color: var(--signal); }
+  .dom p { font-size: 1.25rem; margin-bottom: 16px; }
+  .as li { font-size: clamp(1.2rem, 1.8vw, 1.9rem); font-weight: 600; line-height: 1.25; padding: 20px 0 20px 38px; }
+  .as li::before { top: 27px; }
+  @media (max-width: 820px) { .dom > li { grid-template-columns: 1fr; } }
+</style>

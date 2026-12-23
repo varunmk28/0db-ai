@@ -1,0 +1,51 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import Scene from '../components/Scene.astro';
+import End from '../components/End.astro';
+
+const stops = ['Governed data', 'Specialized model', 'Policy checks', 'Human approval where required', 'Business action', 'Audit record'];
+const verbs = [
+  ['Connect', 'Bring approved data into the workflow.', 'Intake and validation'],
+  ['Route', 'Select the appropriate model or agent.', 'Specialized analysis'],
+  ['Coordinate', 'Manage tasks and dependencies.', 'Multi-step assessments'],
+  ['Review', 'Apply guardrails and human approval gates.', 'Exception handling'],
+  ['Act', 'Trigger approved business actions.', 'Payments or notifications'],
+  ['Trace', 'Maintain records of workflow activity.', 'Evidence and audit review'],
+];
+---
+<Layout title="Workflow Orchestration | 0DB AI" description="Coordinate specialized models, enterprise data, messaging and approval steps in a governed workflow.">
+  <Hero form="path" label="Workflow Orchestration" title="Connect intelligence to action." text="Coordinate specialized models, enterprise data, messaging and approval steps in a governed workflow. Built around your business." actions={[['Start an Assessment', '/contact']]}>
+    <ol slot="pins" class="pins flat stops" data-for="path">
+      {stops.map((t, i) => <li class:list={['pin', i === 3 && 'gate']} data-at={`n${i}`}><span class="lab">{t}</span></li>)}
+    </ol>
+  </Hero>
+
+  <Scene form="block:workflow-orchestration" at="left" label="What It Does" title="Six capabilities, one orchestration layer." text="Workflows run as code, so the same input gives the same answer on every run. The model drafts and explains; it does not decide." />
+
+  <section class="sec cover on-dark verbs" data-cover>
+    <ol class="wrap" data-progress>
+      {verbs.map(([v, d, a]) => (
+        <li data-step>
+          <h3>{v}</h3>
+          <p>{d}</p>
+          <p class="app"><span>Illustrative application:</span> {a}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <End title="Start with one workflow." text="Tell us the process, the people who must approve it and the channels it runs on. An architect will reply within two business days." actions={[['Start an Assessment', '/contact'], ['See the Components', '/platform']]} />
+</Layout>
+
+<style>
+  .gate .lab { background: var(--signal); color: #04282b; }
+  .verbs li { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 12px 32px; align-items: baseline; padding: clamp(16px, 2.4vh, 28px) 0; border-top: 1px solid var(--line); transition: opacity .5s; opacity: .5; }
+  .verbs li.on, .verbs li.past, .verbs li:hover { opacity: 1; }
+  .verbs h3 { font: 600 clamp(2.4rem, 6.6vw, 7.6rem)/.95 var(--display); letter-spacing: -.04em; font-variation-settings: 'wdth' var(--w, 92), 'wght' 620; --w: 92; transition: --w .7s var(--ease), color .4s; }
+  .verbs li.on h3, .verbs li:hover h3 { --w: 128; color: var(--signal); }
+  .verbs p { font-size: clamp(1.05rem, 1.3vw, 1.35rem); line-height: 1.4; }
+  .app { color: var(--fg2); }
+  .app span { display: block; font-size: 1rem; }
+  @media (max-width: 820px) { .verbs li { grid-template-columns: 1fr; gap: 8px; padding: 24px 0; } }
+</style>

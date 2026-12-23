@@ -1,0 +1,116 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import Scene from '../components/Scene.astro';
+import BlocksScene from '../components/BlocksScene.astro';
+import Flow from '../components/Flow.astro';
+import More from '../components/More.astro';
+import End from '../components/End.astro';
+
+const parts: { id: string; t: string; d: string; flow: string[]; badge?: string; extra?: string; href?: string }[] = [
+  { id: 'data-matrix', t: 'Data Matrix', d: 'Our data readiness and governance layer: cleanses, deduplicates, masks and serves enterprise data to AI agents, with PII tokenized before any model sees it.', extra: 'Data Matrix is the first component we deploy.', flow: ['Raw sources', 'Discovery and cleansing', 'Governed data', 'Analytics'], href: '/data-matrix' },
+  { id: 'behavioral-growth-ai', t: 'Behavioral &amp; Growth AI', badge: '2 patents', d: 'Patented behavioral AI and growth intelligence engines for segmentation and prediction: models that segment users, infer intent and find growth opportunities.', flow: ['User behavior', 'Segments', 'Predicted intent', 'Growth opportunities'] },
+  { id: 'assessment-automation-ai', t: 'Assessment Automation AI', d: 'Encodes expert judgment by scanning hundreds of uploaded documents to understand the relationships and discrepancies between them, turning diagnostic, compliance and risk assessments into structured, source-linked scores.', flow: ['Documents', 'Expert criteria', 'Scored findings', 'Source-linked scores'] },
+  { id: 'agentic-ai-harness', t: 'Agentic AI Harness', d: 'Our model-agnostic agent layer: combines and exchanges specialized private models, gives every agent persistent memory, guardrails and human approval gates, and consults frontier models only for generic tasks.', flow: ['Any model', 'Persistent memory', 'Guardrails', 'Human approval'], href: '/agentic-ai-harness' },
+  { id: 'core-libraries', t: 'Core Libraries', badge: '1 patent', d: 'Proprietary libraries for ingestion, identity, notifications and caching: the modules that must exist before the first model does anything useful.', flow: ['Ingestion', 'Identity', 'Notifications', 'Caching'] },
+  { id: 'secure-compliant-architecture', t: 'Secure &amp; Compliant Architecture', d: 'Every capability behind a standard interface, with SOC 2-aligned controls: access management, vulnerability scanning, audit logging and compliance monitoring.', flow: ['Standard APIs', 'Access control', 'Audit logging', 'Compliance monitoring'] },
+  { id: 'messaging-engine', t: 'Messaging Engine', d: 'Spans SMS, WhatsApp, email, push and in-app channels, for outreach, automated workflows, AI content delivery and real-time commerce.', flow: ['One message', 'Routing', 'Every channel', 'Delivered'] },
+  { id: 'workflow-orchestration', t: 'Workflow Orchestration', d: 'Deterministic workflows that turn a trigger into defined steps, human approvals and business actions, giving the same answer on every run. The model drafts and explains; it does not decide.', flow: ['Trigger', 'Workflow steps', 'Approvals', 'Business actions'], href: '/workflow-orchestration' },
+];
+const stack = [
+  ['Experience layer', 'Web, mobile, messaging and dashboards.'],
+  ['API gateway', 'OAuth 2.0 and JWT, rate limiting, event streaming.'],
+  ['Agent & workflow layer', 'Agents, deterministic workflow engines, retrieval over your knowledge base, assessment and prediction engines.'],
+  ['Model layer', 'A private fine-tuned model, or a governed frontier connection with tokenized inputs and no retention.'],
+  ['Data Matrix', 'Ingestion, cleansing, governance and lineage; PII masked before model ingestion.'],
+  ['Security & monitoring', 'Identity and access, secrets, scanning, audit logging, metrics and multi-AZ auto-scaling.'],
+];
+const deploy = [
+  '0DB AI-managed private cloud in a dedicated tenancy', 'Your own cloud account, operated by 0DB AI', 'On-premises or a sovereign region where required',
+  'Client-side deployment of the private model for the most sensitive data', 'Data residency by jurisdiction: India, the EU, Canada and the US',
+];
+const caps = [
+  'Prediction engines on patented models', 'Multi-agent orchestration', 'Regulatory logic engines for DPDP, GDPR and sector rules', 'Privately hosted language model fine-tuned on industry data',
+  'Retrieval-augmented generation pipelines', 'Sentiment classification', 'Computer vision and image intelligence', 'Meeting, audio and video intelligence', 'Neural voice synthesis',
+];
+---
+<Layout title="Components | 0DB AI" description="Eight reusable modular data and AI components, assembled around your proprietary data, specialized models and business workflows.">
+  <Hero form="layers" title="Our building blocks. <br />Your custom AI solution." text="Reusable modular data and AI components, assembled around your proprietary data, specialized models and business workflows." long>
+    <Fragment slot="actions">
+      <a class="btn" href="/contact">Start an Assessment</a>
+      <button class="btn alt" type="button" data-video="/video/components.mp4" data-poster="/video/components-poster.jpg">
+        <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 0l11 7-11 7z" /></svg>Watch how it works
+      </button>
+    </Fragment>
+    <ul slot="pins" class="pins flat side" data-for="layers">
+      <li class="pin" data-at="harness"><span class="lab">Harness</span></li>
+      <li class="pin" data-at="components"><span class="lab">Components</span></li>
+      <li class="pin" data-at="intelligence"><span class="lab">Your intelligence</span></li>
+    </ul>
+  </Hero>
+
+  <BlocksScene title="AI assembled for your business." />
+
+  {parts.map((p, i) => (
+    <Scene id={p.id} form={`block:${p.id}`} at={i % 2 ? 'left' : 'right'} title={p.t} badge={p.badge} text={p.d}>
+      {p.extra && <p class="first">{p.extra}</p>}
+      <Flow items={p.flow} />
+      {p.href && <More href={p.href}>See how it works</More>}
+    </Scene>
+  ))}
+
+  <section class="sec cover on-dark arch" data-cover>
+    <div class="wrap two">
+      <div class="hold">
+        <p class="tag">Reference Architecture</p>
+        <h2 data-kinetic>Private architecture. Flexible model choices.</h2>
+        <p class="lede">Private models can consult frontier models such as OpenAI or Claude for approved generic tasks, while proprietary data remains within the approved private environment.</p>
+      </div>
+      <div class="bound" data-progress>
+        <p class="edge"><span>Private subnet</span><span>Audited gateway</span></p>
+        <ol>{stack.map(([t, d], i) => <li style={`--i:${i}`}><h3>{t}</h3><p>{d}</p></li>)}</ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec cover on-light ready" data-cover>
+    <div class="wrap">
+      <div class="head">
+        <p class="tag">Ready on Day One</p>
+        <h2 data-kinetic>Deploy where your data is allowed to live.</h2>
+      </div>
+      <div class="two">
+        <ul class="ticks big5">{deploy.map((t) => <li>{t}</li>)}</ul>
+        <div>
+          <h3>Reusable AI capabilities available to every build</h3>
+          <ul class="chips caps">{caps.map((t) => <li>{t}</li>)}</ul>
+          <More href="/industries">See Industries under How We Work</More>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <End title="See the components running in a live deployment." text="A working session with an architect: your workflow, the audit trail, and a clear picture of your deployment." actions={[['Book an Architect Session', '/contact']]} />
+</Layout>
+
+<style>
+  .first { font-weight: 600; font-size: 1.15rem; margin-top: 20px; }
+  .hold { position: sticky; top: 130px; align-self: start; }
+  .bound { border-radius: 30px; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--signal) 60%, transparent); padding: clamp(16px, 2vw, 34px); perspective: 1400px; position: relative; }
+  .edge { display: flex; justify-content: space-between; gap: 12px; position: absolute; top: -15px; left: clamp(18px, 3vw, 46px); right: clamp(18px, 3vw, 46px); font-weight: 600; font-size: .98rem; color: var(--link); line-height: 30px; }
+  .edge span { background: var(--bg); padding: 0 12px; }
+  .bound ol { display: grid; gap: 10px; transform-style: preserve-3d; --q: clamp(0, var(--p, 1) * var(--sp, 2.3), 1); }
+  /* The stack opens as you scroll: tight and tilted, then flat and readable */
+  .bound li {
+    padding: clamp(18px, 2vw, 28px); border-radius: 18px; background: #0a3539; box-shadow: inset 0 0 0 1px var(--line), 0 -1px 0 rgba(159, 239, 223, .25);
+    transform-origin: 50% 0; transform: translateY(calc((1 - var(--q)) * var(--i) * -46%)) rotateX(calc((1 - var(--q)) * 48deg)) translateZ(calc((1 - var(--q)) * var(--i) * 6px));
+  }
+  .bound li:nth-child(5) { background: var(--signal); color: #04282b; --fg2: #04282b; }
+  .bound li p { color: var(--fg2); margin-top: 6px; }
+  .big5 li { font-size: clamp(1.15rem, 1.45vw, 1.5rem); font-weight: 600; line-height: 1.3; padding-block: 22px; padding-left: 36px; }
+  .big5 li::before { top: 29px; }
+  .caps { margin-top: 24px; }
+  .caps li { font-size: 1.02rem; padding: 11px 16px; border-radius: 12px; }
+  .ready { padding-bottom: clamp(88px, 15vh, 190px); }
+  @media (max-width: 1000px) { .hold { position: static; } .bound ol { --sp: 5; } }
+</style>

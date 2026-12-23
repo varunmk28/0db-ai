@@ -1,0 +1,166 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import Agents from '../components/Agents.astro';
+import More from '../components/More.astro';
+import End from '../components/End.astro';
+import { industries } from '../data';
+
+const time = [
+  { p: 'Phase 1 · Assess', card: ['Prototype v0.3', 'Running on a 1,000-record sample of your data', 'Workflow: intake → scoring → review'], s: ['Discover', 'Architect'] },
+  { p: 'Phase 2 · Build', card: ['Audit diary', '14:03:05 · Approved by M. Rao', 'Human gate passed; sources attached'], s: ['Accelerate', 'Build'] },
+  { p: 'Phase 3 · Operate', card: ['Monitoring', '99.99% · 3 zones · 0 incidents', 'Model updated in place, 2 Dec'], s: ['Govern', 'Scale'] },
+];
+const model = [
+  { p: 'Phase 1', a: '4 to 8 weeks', b: 'fixed fee', t: 'Private AI Assessment', l: ['Expert walkthroughs and data review', 'Target workflow with human gates', 'Working prototype on your data'], r: 'report, blueprint and a fixed-price build proposal. Fee credited against the build within 90 days.' },
+  { p: 'Phase 2', a: '3 to 4 months', b: 'fixed price', t: 'Custom Private AI Build', l: ['Private environment in weeks', 'Engines, agents and context packs', 'Human gates, audit diary, testing with your team'], r: 'a production system, with source code and models at acceptance.' },
+  { p: 'Phase 3', a: 'Ongoing', b: 'monthly fee', t: 'Operate and Improve', l: ['Managed environment with a named lead', 'Model updates in place', 'Quarterly roadmap for the next workflow'], r: 'service levels, and transition support at exit.' },
+];
+const own = [
+  ['Assessment', 'Report, blueprint and prototype findings.', 'Reusable methods.'],
+  ['Build', 'Your data, fine-tuned models, application-specific code and configuration.', 'Platform components and reusable capability IP, licensed for the life of the deployment.'],
+  ['Operate', 'All data, models and labeled feedback generated in operation.', 'Platform improvements.'],
+];
+// The live site shows this table without its values. Fill a cell by replacing its '·'.
+const versus = ['Public LLM wrapper', 'In-house or global SI', 'Offshore dev shop', '0DB AI'];
+const compare = ['Data stays private', 'Deterministic, audited workflow', 'Time to production', 'Regulator-tested references', 'You own models and data', 'Commercial model'].map((t) => [t, '·', '·', '·', '·']);
+---
+<Layout title="How We Work | 0DB AI" description="From business problem to production AI in three phases: a fixed-fee assessment, a fixed-price build, and managed operation.">
+  <Hero form="stairs" label="How We Work" title="From business problem to production AI." text="One team for strategy, architecture and engineering. The first step is small, scoped and priced." />
+
+  <section class="time cover on-dark" data-cover data-progress="pin">
+    <div class="view">
+      <div class="wrap"><p class="tag">The Timeline</p><h2 data-kinetic>Three phases. Six steps.</h2></div>
+      <ol class="rail">
+        {time.map((f, i) => (
+          <li>
+            <div class="card"><h3>{f.card[0]}</h3><p>{f.card[1]}</p><p>{f.card[2]}</p><b>{f.p}</b></div>
+            <ol start={i * 2 + 1}>{f.s.map((s, k) => <li data-step><span>{`0${i * 2 + k + 1}`}</span><h4>{s}</h4></li>)}</ol>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec wrap" data-form="calm" data-tone="light">
+    <div class="head"><p class="tag">Engagement Model</p><h2 data-kinetic>Three phases. One commitment at a time.</h2></div>
+    <ol class="deal">
+      {model.map((m) => (
+        <li>
+          <p class="when"><span>{m.p}</span><b>{m.a}</b><span>{m.b}</span></p>
+          <div><h3>{m.t}</h3><ul class="ticks">{m.l.map((x) => <li>{x}</li>)}</ul></div>
+          <p class="get"><b>You receive:</b> {m.r}</p>
+        </li>
+      ))}
+    </ol>
+    <a class="audit" href="/contact?route=Data+Audit"><p class="big">Data is the bigger challenge?</p><p>Start with a Data Audit, before or in place of the assessment.</p></a>
+  </section>
+
+  <section class="sec cover on-light" data-cover>
+    <div class="wrap">
+      <div class="head"><p class="tag">Industries</p><h2 data-kinetic>Four industries where accuracy and privacy decide the outcome.</h2></div>
+      <ul class="ind">
+        {industries.map((d) => (
+          <li>
+            <h3>{d.name}</h3>
+            <div><p>{d.text}</p>{d.extra && <p class="note">{d.extra}</p>}</div>
+            <ul class="chips">{d.items.map((x) => <li>{x}</li>)}</ul>
+          </li>
+        ))}
+      </ul>
+      <More href="/industries">See the industries in detail</More>
+    </div>
+  </section>
+
+  <Agents />
+
+  <section class="sec cover on-light" data-cover>
+    <div class="wrap">
+      <div class="head"><p class="tag">Ownership</p><h2 data-kinetic>What you own. What we license.</h2></div>
+      <div class="scroll"><table class="own">
+        <thead><tr><th scope="col">Stage</th><th scope="col">What you own</th><th scope="col">What 0DB AI retains</th></tr></thead>
+        <tbody>{own.map(([a, b, c]) => <tr><th scope="row">{a}</th><td class="yours" data-l="What you own">{b}</td><td data-l="What 0DB AI retains">{c}</td></tr>)}</tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section class="sec cover on-light months" data-cover>
+    <div class="wrap">
+      <div class="head"><p class="tag">Why Months, Not Years</p><h2 data-kinetic>Months, because the foundation is already built.</h2></div>
+      <div class="scroll"><table class="vs">
+        <thead><tr><td></td>{versus.map((v) => <th scope="col">{v}</th>)}</tr></thead>
+        <tbody>{compare.map(([t, ...c]) => <tr><th scope="row">{t}</th>{c.map((x) => <td>{x}</td>)}</tr>)}</tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <End title="Start with a fixed-scope assessment." text="Four to eight weeks with a named team. It produces a blueprint you own and can take to any vendor, and the fee is credited against the build if you proceed within 90 days." actions={[['Start an Assessment', '/contact?route=Private+AI+Assessment'], ['Request a Data Audit', '/contact?route=Data+Audit']]} />
+</Layout>
+
+<style>
+  .time { height: 320vh; }
+  .view { position: sticky; top: 0; height: 100svh; overflow: clip; display: flex; flex-direction: column; justify-content: center; gap: clamp(26px, 5vh, 60px); padding-top: 70px; }
+  .view .wrap { width: 100%; }
+  .rail { display: flex; gap: clamp(20px, 3vw, 60px); width: max-content; padding-left: max(var(--pad), calc((100vw - 1760px) / 2 + var(--pad))); padding-right: var(--pad); transform: translate3d(calc(var(--p, 0) * (100vw - 100%)), 0, 0); }
+  .rail > li { width: min(66vw, 1050px); display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(20px, 2.4vw, 44px); align-items: stretch; }
+  .card { border-radius: 26px; background: #0a3b3f; box-shadow: inset 0 0 0 1px var(--line); padding: clamp(22px, 2.4vw, 40px); min-height: min(46vh, 430px); display: flex; flex-direction: column; }
+  .card h3 { font: 600 clamp(1.5rem, 2.4vw, 2.7rem)/1.05 var(--display); letter-spacing: -.025em; margin-bottom: 18px; }
+  .card p { font-size: 1.15rem; line-height: 1.45; } .card p + p { color: var(--fg2); margin-top: 8px; }
+  .card b { margin-top: auto; padding-top: 24px; font-weight: 600; color: var(--link); }
+  .rail > li:nth-child(2) .card { background: var(--signal); color: #04282b; --fg2: #04383a; --link: #04282b; }
+  .rail > li:nth-child(3) .card { background: var(--mist); color: #04282b; --fg2: #0b4a4c; --link: #04282b; }
+  .rail ol { display: grid; }
+  .rail ol li { display: grid; align-content: center; border-top: 2px solid var(--line); opacity: .4; transition: opacity .5s, border-color .5s; }
+  .rail ol li.on, .rail ol li.past { opacity: 1; border-color: var(--signal); }
+  .rail ol span { color: var(--fg2); font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+  .rail h4 { font: 600 clamp(1.7rem, 3.4vw, 4rem)/1 var(--display); letter-spacing: -.035em; --w: 96; font-variation-settings: 'wdth' var(--w), 'wght' 620; transition: --w .6s var(--ease); }
+  .rail .on h4 { --w: 122; }
+
+  .deal { display: grid; gap: 12px; }
+  .deal > li { display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: clamp(20px, 3.4vw, 70px); background: var(--foam); border-radius: 28px; padding: clamp(24px, 3vw, 52px); }
+  .when { display: flex; flex-direction: column; gap: 6px; color: var(--fg2); font-size: 1.1rem; }
+  .when b { font: 600 clamp(1.6rem, 2.7vw, 3rem)/1 var(--display); letter-spacing: -.03em; color: var(--fg); }
+  .deal h3 { margin-bottom: 18px; }
+  .get { align-self: end; font-size: 1.1rem; line-height: 1.5; } .get b { display: block; color: var(--link); }
+  .audit { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; align-items: end; margin-top: 12px; border-radius: 28px; padding: clamp(24px, 3vw, 52px); background: var(--signal); color: #04282b; font-size: 1.25rem; font-weight: 600; line-height: 1.35; transition: background-color .3s; }
+  .audit:hover { background: var(--mist); }
+  .audit .big { font-size: clamp(1.7rem, 3.2vw, 3.6rem); }
+
+  .ind > li { display: grid; grid-template-columns: 1fr 1.1fr 1.2fr; gap: 14px clamp(20px, 3vw, 60px); padding: 28px 0; border-top: 1px solid var(--line); }
+  .ind h3 { font: 600 clamp(1.4rem, 2.1vw, 2.4rem)/1.05 var(--display); letter-spacing: -.025em; }
+  .ind p { font-size: 1.1rem; } .ind .note { font-size: 1rem; margin-top: 8px; }
+  .ind .chips { align-content: start; }
+
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; text-align: left; }
+  thead th { color: var(--fg2); font-weight: 600; padding: 0 20px 18px; }
+  tbody th, tbody td { padding: 24px 20px; border-top: 1px solid var(--line); vertical-align: top; }
+  tbody th { font: 600 clamp(1.3rem, 1.9vw, 2.1rem)/1.1 var(--display); letter-spacing: -.02em; }
+  .own td { font-size: 1.15rem; line-height: 1.45; width: 38%; }
+  .own .yours { background: #c4e8e2; font-weight: 600; }
+  .months { padding-top: 0; }
+  .vs { min-width: 860px; }
+  .vs tbody th { font: 600 1.12rem/1.3 var(--text); letter-spacing: 0; padding-left: 0; }
+  .vs td { text-align: center; } .vs thead th { text-align: center; }
+  .vs th:last-child, .vs td:last-child { background: var(--signal); color: #04282b; font-weight: 700; }
+  .vs thead th:last-child { padding-top: 18px; border-radius: 16px 16px 0 0; }
+  @media (max-width: 820px) {
+    .time { height: auto; padding-block: 90px; }
+    .view { position: static; height: auto; padding: 0; }
+    .rail { flex-direction: column; width: auto; transform: none; padding-inline: var(--pad); gap: 44px; }
+    .rail > li { width: auto; grid-template-columns: 1fr; }
+    .card { min-height: 0; }
+    .rail ol li { padding: 16px 0; opacity: 1; }
+    .deal > li, .audit, .ind > li { grid-template-columns: 1fr; }
+    /* Ownership reads as three short entries; the comparison keeps its labels in view while it scrolls */
+    .own, .own tbody, .own tr, .own th, .own td { display: block; width: auto; }
+    .own thead { display: none; }
+    .own tr { padding: 24px 0; border-top: 1px solid var(--line); }
+    .own tbody th, .own tbody td { border: 0; padding: 0; }
+    .own td { margin-top: 14px; } .own .yours.yours { padding: 14px 16px; border-radius: 12px; }
+    .own td::before { content: attr(data-l); display: block; font: 500 .95rem/1.4 var(--text); color: var(--fg2); }
+    .vs { min-width: 640px; }
+    .vs tbody th, .vs thead td { position: sticky; left: 0; z-index: 1; background: var(--bg); width: 150px; min-width: 150px; font-size: 1rem; padding-right: 12px; }
+    .vs thead th { font-size: .95rem; padding-inline: 8px; } .vs td { padding-inline: 8px; }
+  }
+</style>

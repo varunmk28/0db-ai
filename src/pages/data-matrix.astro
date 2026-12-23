@@ -1,0 +1,158 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import Scene from '../components/Scene.astro';
+import Folds from '../components/Folds.astro';
+import End from '../components/End.astro';
+
+const actions: [string, string][] = [['Request a Data Audit', '/contact?route=Data+Audit'], ['Start an Assessment', '/contact']];
+const four: [string, string, string][] = [
+  ['Discovery and ingestion', 'Connectors for every source.', 'Source discovery and end-to-end flow mapping, plus connectors and pipelines that collect data from apps, APIs, documents, POS and transaction systems, IoT and third parties, then normalize and route it.'],
+  ['Governance', 'Quality, access, lineage and retention.', 'Cleansing, deduplication and standardization; quality monitoring; least-privilege access; catalog and lineage; SOC 2-aligned, GDPR and DPDPA retention rules.'],
+  ['PII protection', 'Tokenized before any model sees it.', 'Tokenizes and masks personal fields before any model, analyst or non-production environment sees them, keeping referential integrity: a safe sandbox for engineering and analytics.'],
+  ['Analytics', 'Dashboards and data agents.', 'Dashboards over governed data, plus the data agents that keep data ready for the harness: the Harvester, quality monitors and enrichment agents.'],
+];
+const tiers = [
+  { t: 'Foundation', s: 'Clean and controlled', l: ['Cleansing: formatting, deduplication, standardization', 'Data security and access management', 'Compliance-ready controls'], n: 'Every 0DB AI build starts here.' },
+  { t: 'Governed', s: 'Protected and analyzable', l: ['Foundation, plus PII masking and tokenization', 'Visualization', 'Data agents: the Harvester, quality monitors, enrichment'], n: 'For regulated, multi-application operators.' },
+  { t: 'Extended', s: 'Across your estate', l: ['Governed, plus support for systems 0DB AI did not build', 'Catalog and lineage, zero-data-copy patterns', 'Bring-your-own-cloud licensing, new compliance regimes'], n: 'Governance across your whole estate, including systems 0DB AI did not build.' },
+];
+const line = ['Sources', 'Ingestion', 'Storage', 'Processing', 'Serving', 'Analytics'];
+const rows = [
+  ['ACME corp., 12 Main st', 'Acme Corporation, 12 Main Street'],
+  ['acme Corp (second record)', 'Merged into Acme Corporation'],
+  ['Phone: 415-555-2210', 'Phone: tokenized, ••••2210'],
+  ['Revenue: 4.2m', 'Revenue: $4,200,000, source: Q3 ledger'],
+  ['Status: ???', 'Status: Active, verified 30 Nov 2026'],
+];
+const starts = ['Audit a sample of about 1,000 records, fixed fee', 'Quantify what the data issues cost', 'Choose your tier', 'Commit to targets measured against the audit baseline'];
+---
+<Layout tone="dark" title="Data Matrix | 0DB AI" description="Data Matrix discovers, maps, cleans, governs and protects your data, so the AI built on it is trusted, audited and adopted.">
+  <Hero form="noise" tone="dark" label="Data Matrix" title="AI agents are only as smart as the data underneath them." text="Data Matrix discovers, maps, cleans, governs and protects your data, so the AI built on it is trusted, audited and adopted." actions={actions} long />
+
+  <Scene form="half" tone="dark" label="Discovery & Flow Mapping" title="First we map your data. Then we fill the gaps.">
+    <div class="map" data-progress aria-hidden="false">
+      <ul><li>ERP</li><li>CRM</li><li>Files</li></ul>
+      <svg viewBox="0 0 100 150" preserveAspectRatio="none" aria-hidden="true">{[25, 75, 125].map((y) => <path d={`M0 ${y} C60 ${y} 40 75 100 75`} />)}</svg>
+      <p>Flow map</p>
+      <svg class="s" viewBox="0 0 60 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 75H60" /></svg>
+      <p class="lit">Catalog + lineage</p>
+    </div>
+    <div class="duo">
+      <div>
+        <h3>Discovery and flow mapping</h3>
+        <p>A live map of every source, field and PII pathway, with duplicates and shadow copies flagged.</p>
+        <ul class="chips"><li>Source inventory</li><li>Flow & lineage maps</li><li>PII pathways</li><li>Shadow copy detection</li></ul>
+      </div>
+      <div>
+        <h3>The Harvester agent</h3>
+        <p>Brings in public registry, filing, web and market data, matched to your records and tagged with its source.</p>
+        <ul class="chips"><li>Public registries & filings</li><li>Web & market data</li><li>Match & merge</li><li>Provenance tagged</li></ul>
+      </div>
+    </div>
+  </Scene>
+
+  <section class="sec cover on-light" data-cover>
+    <div class="wrap">
+      <div class="head"><p class="tag">What It Includes</p><h2 data-kinetic>Four parts, one governed data layer.</h2></div>
+      <Folds items={four} />
+    </div>
+  </section>
+
+  <section class="sec cover on-light tierbox" data-cover>
+    <div class="wrap">
+      <div class="head"><p class="tag">Service Tiers</p><h2 data-kinetic>Three tiers, priced on the value returned.</h2></div>
+      <ol class="tiers">
+        {tiers.map((t, i) => (
+          <li style={`--i:${i}`}>
+            <h3>{t.t}</h3><p class="s">{t.s}</p>
+            <ul class="ticks">{t.l.map((x) => <li>{x}</li>)}</ul>
+            <p class="n">{t.n}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec why" data-form="lattice" data-at="center" data-tone="dark" data-dim="0.8">
+    <div class="wrap">
+      <div class="head">
+        <p class="tag">Why Data Comes First</p>
+        <h2 data-kinetic>Quality inputs. Trusted outcomes.</h2>
+        <p class="lede">The pilots that scale are the ones that fix the data first. We do it first, on a platform proven across twelve systems.</p>
+      </div>
+      <div class="pipe" data-progress>
+        <ol>{line.map((t, i) => <li data-step><span>{`0${i + 1}`}</span>{t}</li>)}</ol>
+        <p>Governance band: quality, access, catalog, lineage, retention and PII masking span every stage.</p>
+      </div>
+      <figure class="clean" data-seen>
+        <table>
+          <thead><tr><th scope="col">Raw record</th><th scope="col">After Foundation clean</th></tr></thead>
+          <tbody>{rows.map(([a, b], i) => <tr style={`--i:${i}`}><td>{a}</td><td><span>{b}</span></td></tr>)}</tbody>
+        </table>
+        <figcaption class="note">Illustrative sample: five records before and after a Foundation clean.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <Scene form="analytics" tone="dark" label="How It Starts" title="A data engagement starts with a sample.">
+    <ol class="steps gap">{starts.map((t, i) => <li><p class="n">{`0${i + 1}`}</p><h4>{t}</h4></li>)}</ol>
+    <p class="note">Data Matrix is one of the eight components of the platform. Work done standalone carries into a later AI build.</p>
+  </Scene>
+
+  <End tone="dark" title="Start with a sample of your data." text="A short, fixed-fee audit shows what your data costs you and what it would take to make it AI-ready." actions={actions} />
+</Layout>
+
+<style>
+  .map { display: grid; grid-template-columns: auto minmax(40px, 1fr) auto minmax(24px, .6fr) auto; align-items: center; margin-top: 40px; font-weight: 600; }
+  .map ul { display: grid; gap: 10px; height: 170px; align-content: space-between; }
+  .map li, .map p { padding: 11px 17px; border-radius: 12px; background: color-mix(in srgb, var(--bg) 70%, #ffffff 9%); box-shadow: inset 0 0 0 1px var(--line); white-space: nowrap; }
+  .map .lit { background: var(--signal); color: #04282b; }
+  .map svg { width: 100%; height: 170px; }
+  .map path { fill: none; stroke: var(--signal); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-dasharray: 5 7; animation: run 1.1s linear infinite; }
+  .map path:nth-child(-n+3) { stroke: var(--noise); }
+  .map .s path { stroke: var(--signal); }
+  @keyframes run { to { stroke-dashoffset: -12; } }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 44px; }
+  .duo p { color: var(--fg2); margin: 10px 0 18px; }
+
+  .tierbox { padding-top: 0; }
+  .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; align-items: end; }
+  /* Each tier contains the one before it, so each stands taller */
+  .tiers > li { display: flex; flex-direction: column; border-radius: 26px; padding: clamp(24px, 2.6vw, 44px); min-height: calc(440px + var(--i) * 72px); background: var(--foam); }
+  .tiers > li:nth-child(2) { background: #c4e8e2; }
+  .tiers > li:nth-child(3) { background: var(--signal); --fg2: #04383a; --line: rgba(4, 40, 43, .3); }
+  .tiers > li:nth-child(3) :global(.ticks li::before), .tiers > li:nth-child(3) .ticks li::before { background: var(--deep); }
+  .tiers h3 { font: 600 clamp(1.7rem, 2.7vw, 3rem)/1 var(--display); letter-spacing: -.03em; }
+  .tiers .s { font-size: 1.15rem; font-weight: 600; margin: 10px 0 26px; color: var(--fg2); }
+  .tiers .n { margin-top: auto; padding-top: 28px; color: var(--fg2); }
+
+  .pipe ol { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+  .pipe li { display: grid; gap: 34px; padding: 20px; border-radius: 16px 16px 4px 4px; background: rgba(10, 58, 62, .82); font: 600 clamp(1rem, 1.5vw, 1.5rem)/1.1 var(--display); transition: background-color .5s, color .5s; }
+  .pipe li span { font: 500 1rem/1 var(--text); opacity: .7; }
+  .pipe li.on, .pipe li.past { background: var(--signal); color: #04282b; }
+  .pipe > p { margin-top: 8px; padding: 18px 22px; border-radius: 4px 4px 16px 16px; background: var(--mist); color: #04282b; font-weight: 600; }
+
+  .clean { margin-top: clamp(50px, 9vh, 110px); }
+  table { width: 100%; border-collapse: collapse; background: rgba(4, 40, 43, .86); border-radius: 22px; overflow: hidden; }
+  th { text-align: left; font-weight: 600; font-size: 1.05rem; padding: 20px clamp(16px, 2vw, 32px); width: 50%; }
+  th:first-child { color: #ff9a84; } th:last-child { color: var(--link); }
+  td { padding: 17px clamp(16px, 2vw, 32px); border-top: 1px solid var(--line); font-size: clamp(1rem, 1.35vw, 1.35rem); font-weight: 500; }
+  td:first-child { color: #ffb7a6; }
+  td span { display: inline-block; clip-path: inset(0 100% 0 0); transition: clip-path .8s var(--ease); transition-delay: calc(var(--i) * .22s + .3s); }
+  .seen td span { clip-path: inset(0 0 0 0); }
+  figcaption { margin-top: 16px; }
+  .gap { margin-top: 40px; margin-bottom: 26px; }
+  @media (max-width: 1000px) { .tiers { grid-template-columns: 1fr; } .tiers > li { min-height: 0; } .pipe ol { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 820px) {
+    .duo { grid-template-columns: 1fr; }
+    .map { grid-template-columns: auto 1fr auto; row-gap: 0; font-size: .95rem; }
+    .map p:not(.lit) { grid-row: 1 / 3; grid-column: 3; align-self: center; }
+    .map .s { display: none; }
+    .map .lit { grid-column: 3; grid-row: 2; align-self: end; position: relative; }
+    .map .lit::before { content: ''; position: absolute; left: 50%; bottom: 100%; height: 16px; border-left: 2px dashed var(--signal); }
+    .map ul { grid-row: 1 / 3; } .map svg:first-of-type { grid-row: 1 / 3; }
+    .pipe li { gap: 18px; padding: 14px; font-size: .95rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { td span { clip-path: none; } }
+</style>

@@ -1,0 +1,7 @@
+---
+const rows = [['14:02:11', 'Context pack loaded · 1,284 documents'], ['14:02:36', 'Deterministic scoring complete'], ['14:03:04', 'AI draft generated'], ['14:03:05', 'Plausibility check passed']];
+---
+<div class="diary" data-seen>
+  <p class="dh">Audit diary</p>
+  <dl>{rows.map(([t, d], i) => <><dt class="e" style={`--i:${i}`}>{t}</dt><dd class="e" style={`--i:${i}`}>{d}</dd></>)}</dl>
+</div>

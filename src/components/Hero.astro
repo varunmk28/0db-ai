@@ -1,0 +1,23 @@
+---
+interface Props {
+  form: string; title: string; text: string; label?: string;
+  tone?: 'light' | 'dark'; at?: 'left' | 'right' | 'center'; long?: boolean; actions?: [string, string][];
+}
+const { form, title, text, label, tone = 'light', at = 'right', long, actions = [] } = Astro.props;
+---
+<section class="hero wrap" data-form={form} data-at={at} data-tone={tone} data-drag>
+  <div class="spot"></div>
+  <div class="half">
+    {label && <p class="tag">{label}</p>}
+    <h1 class:list={[long && 'long']} data-kinetic set:html={title} />
+    <p class="lede">{text}</p>
+    {(actions.length > 0 || Astro.slots.has('actions')) && (
+      <div class="cta">
+        {actions.map(([t, h], i) => <a class:list={['btn', i > 0 && 'alt']} href={h}>{t}</a>)}
+        <slot name="actions" />
+      </div>
+    )}
+    <slot />
+  </div>
+  <slot name="pins" />
+</section>

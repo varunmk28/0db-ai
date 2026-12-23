@@ -1,0 +1,27 @@
+---
+// The eight building blocks. On wide screens each link rides on its 3D block; on phones it is a plain list.
+import { modules } from '../data';
+const by = (id: string) => modules.find((m) => m.id === id)!;
+const order: (string | { label: string; at: string })[] = [
+  'agentic-ai-harness', 'data-matrix',
+  { label: 'Proprietary Intelligence Models', at: 'models' }, 'behavioral-growth-ai', 'assessment-automation-ai',
+  { label: 'Foundation', at: 'foundation' }, 'core-libraries', 'secure-compliant-architecture', 'messaging-engine', 'workflow-orchestration',
+];
+---
+<ul class="pins blockpins" data-for="blocks">
+  {order.map((o) => typeof o === 'string'
+    ? <li class="pin" data-at={o}><a class="lab" href={by(o).href}>{by(o).name}<span class="d"><span>{by(o).blurb}</span></span></a></li>
+    : <li class="pin group" data-at={o.at}><span>{o.label}</span></li>)}
+</ul>
+<style is:global>
+  .pin.group > span { display: block; white-space: nowrap; font-weight: 600; font-size: .95rem; color: var(--link); }
+  @media (max-width: 820px) {
+    .blockpins { position: static; margin-top: 10px; pointer-events: auto; }
+    .blockpins .pin { position: static; opacity: 1 !important; visibility: visible !important; transform: none !important; border-top: 1px solid var(--line); }
+    .blockpins .pin > * { transform: none; }
+    .blockpins .pin a.lab { background: none; backdrop-filter: none; text-align: left; padding: 15px 0; font-size: 1.15rem; border-radius: 0; }
+    .blockpins .pin a.lab:hover { background: none; color: inherit; }
+    .blockpins .pin a.lab .d { grid-template-rows: 1fr; width: auto; font-size: 1rem; color: var(--fg2); }
+    .blockpins .pin.group { padding: 30px 0 10px; border: 0; }
+  }
+</style>

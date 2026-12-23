@@ -1,0 +1,30 @@
+---
+// Labels for the harness diagram. They ride on the 3D form on wide screens and read as a list on phones.
+const labels: [string, string, string?][] = [
+  ['workflows', 'Enterprise workflows'],
+  ['harness', 'Agentic AI Harness'],
+  ['memory', 'Memory'],
+  ['guardrails', 'Guardrails'],
+  ['gates', 'Human approval gates'],
+  ['private', 'Private models', 'Specialized tasks'],
+  ['boundary', 'Private boundary', 'Proprietary data stays inside'],
+  ['generic', 'Generic tasks only', 'Data not shared with the model'],
+  ['frontier', 'Frontier models'],
+];
+---
+<ul class="pins harnesspins" data-for="harness">
+  {labels.map(([at, t, s]) => <li class:list={['pin', at]} data-at={at}><span class="lab">{t}{s && <small>{s}</small>}</span></li>)}
+</ul>
+<style is:global>
+  .harnesspins .lab { font-size: .92rem; padding: 6px 12px; }
+  .harnesspins .harness .lab, .harnesspins .private .lab { background: var(--signal); color: #04282b; }
+  .harnesspins .private .lab small { color: #04282b; }
+  .harnesspins .boundary > * { transform: translate(-50%, 10%); }
+  .harnesspins .generic > * { transform: translate(-46%, 22%); }
+  @media (max-width: 820px) {
+    .harnesspins { position: static; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+    .harnesspins .pin { position: static; opacity: 1 !important; visibility: visible !important; transform: none !important; }
+    .harnesspins .pin > * { transform: none; }
+    .harnesspins .lab { white-space: normal; text-align: left; background: var(--soft); }
+  }
+</style>

@@ -1,0 +1,36 @@
+---
+// Three disciplines, one plan. Used on How We Work and Industries.
+---
+<section class="sec cover on-dark" data-cover>
+  <div class="wrap two">
+    <div>
+      <p class="tag">Together</p>
+      <p class="big">Agents that work across disciplines.</p>
+      <p class="lede pad">Finance, legal and operational agents can collaborate on a turnaround assessment, bringing their findings into one governed workflow.</p>
+    </div>
+    <div class="join" data-progress>
+      <ul><li>Finance agent</li><li>Legal agent</li><li>Operations agent</li></ul>
+      <svg viewBox="0 0 600 220" preserveAspectRatio="none" aria-hidden="true">
+        {[100, 300, 500].map((x) => (
+          <g>
+            <path class="bg" d={`M${x} 0 C${x} 130 300 90 300 220`} />
+            <path class="fg" pathLength="1" d={`M${x} 0 C${x} 130 300 90 300 220`} />
+          </g>
+        ))}
+      </svg>
+      <div class="plan"><h3>One turnaround plan</h3><p>Liquidity, legal exposure and operations in one assessment, with every figure sourced.</p></div>
+    </div>
+  </div>
+</section>
+<style>
+  .pad { margin-top: 28px; }
+  .join { display: grid; align-content: center; }
+  .join ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .join li { text-align: center; font-weight: 600; padding: 22px 8px; border-radius: 16px; background: var(--soft); box-shadow: inset 0 0 0 1px var(--line); }
+  .join svg { width: 100%; height: clamp(110px, 18vh, 200px); }
+  .join path { fill: none; stroke-width: 2; vector-effect: non-scaling-stroke; }
+  .join .bg { stroke: var(--line); }
+  .join .fg { stroke: var(--signal); stroke-width: 3; vector-effect: none; stroke-dasharray: 1; stroke-dashoffset: calc(1 - clamp(0, (var(--p, 1) - .2) * 2, 1)); }
+  .plan { background: var(--signal); color: #04282b; border-radius: 22px; padding: clamp(22px, 2.4vw, 36px); opacity: calc(.25 + clamp(0, (var(--p, 1) - .55) * 5, .75)); }
+  .plan p { margin-top: 8px; font-size: 1.1rem; }
+</style>

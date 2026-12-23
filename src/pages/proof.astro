@@ -1,0 +1,44 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import Cases from '../components/Cases.astro';
+import End from '../components/End.astro';
+
+const F = 'Fintech', L = 'Legal & Compliance', B = 'Behavioral Intelligence', O = 'Operations';
+const twelve = [
+  ['EV charging payments', F], ['Regulated-merchant payments', F], ['Indigenous community payments', F], ['Turnaround advisory', F],
+  ['Privacy compliance', L], ['Bank vendor selection', L], ['Retail customer intelligence', B], ['Sponsorship intelligence', B],
+  ['Expiring-inventory pricing', B], ['Developmental screening', B], ['Recycling compliance', O], ['Live-event concierge', B],
+];
+---
+<Layout title="Proof | 0DB AI" description="Twelve production systems, one platform: case studies in decision intelligence, AI platforms, payments and regulated workflows.">
+  <Hero form="twelve" label="Proof" title="Built in the real world. Reused across industries." text="Twelve production systems across four industries. Named references available under NDA." />
+
+  <Cases label="Case Studies" />
+
+  <section class="sec wrap" data-form="calm" data-tone="light">
+    <div class="head"><p class="tag">The Full Portfolio</p><h2 data-kinetic>Twelve systems from the same tooling.</h2></div>
+    <ul class="port">{twelve.map(([t, i]) => <li data-i={i[0]}><h3>{t}</h3><p>{i}</p></li>)}</ul>
+    <p class="note nb">Case studies are anonymized. Customer names, partner names, exact metrics and patents are released only with written approval. References are available under NDA.</p>
+  </section>
+
+  <End title="Talk to someone who has already shipped it." text="Walk through the architecture of any system here, or get connected with a reference under NDA." actions={[['Request a Reference Call', '/contact']]} />
+</Layout>
+
+<style>
+  .port { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .port li { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; min-height: clamp(170px, 15vw, 260px); padding: clamp(18px, 1.7vw, 28px); border-radius: 20px; background: var(--foam); transition: background-color .35s, transform .6s var(--ease), opacity .35s; }
+  .port h3 { font: 600 clamp(1.2rem, 1.65vw, 1.85rem)/1.08 var(--display); letter-spacing: -.025em; }
+  .port p { color: var(--fg2); }
+  .nb { margin-top: 30px; }
+  /* Point at one system and the rest of its industry lights up with it */
+  @media (hover: hover) {
+    .port li:hover { transform: translateY(-8px); }
+    .port:has([data-i='F']:hover) [data-i='F'], .port:has([data-i='L']:hover) [data-i='L'],
+    .port:has([data-i='B']:hover) [data-i='B'], .port:has([data-i='O']:hover) [data-i='O'] { background: var(--signal); }
+    .port:has([data-i='F']:hover) [data-i='F'] p, .port:has([data-i='L']:hover) [data-i='L'] p,
+    .port:has([data-i='B']:hover) [data-i='B'] p, .port:has([data-i='O']:hover) [data-i='O'] p { color: #04383a; }
+  }
+  @media (max-width: 1000px) { .port { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 420px) { .port { grid-template-columns: 1fr; } .port li { min-height: 0; gap: 14px; } }
+</style>

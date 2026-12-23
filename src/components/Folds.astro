@@ -1,0 +1,11 @@
+---
+const { items } = Astro.props as { items: [string, string, string][] };
+---
+<ul class="folds">
+  {items.map(([t, s, d]) => (
+    <li class="fold">
+      <button type="button" aria-expanded="false"><span class="t">{t}</span><span class="s">{s}</span><span class="x" aria-hidden="true"></span></button>
+      <div class="body"><div><p>{d}</p></div></div>
+    </li>
+  ))}
+</ul>
