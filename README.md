@@ -1,15 +1,26 @@
 # 0db.ai website
 
+## Get your own copy
+
+Needs [Node](https://nodejs.org) 22.23 or newer.
+
+    git clone https://github.com/varunmk28/0db-ai.git
+    cd 0db-ai
+    npm install
+    npm run dev
+
+Open http://localhost:4321. The page updates as you save files.
+
+## Put your copy online
+
+1. Push it to a new repository on your own GitHub account.
+2. In Vercel, choose **Add New > Project**, pick that repository and click **Deploy**. The default settings work.
+
+After that, every push to `main` updates your site. If an edit breaks the build, the last working version stays online.
+
 ## Change words on the site
 
-You can do this in the browser. Nothing to install.
-
-1. Open the page's file from the table below.
-2. Click the pencil icon at the top right of the file.
-3. Change the words. Keep the quotes, commas and `<tags>` around them as they are.
-4. Click **Commit changes**.
-
-Vercel rebuilds the site after each change. If an edit breaks the build, the last working version stays online, so fix the file and commit again. To undo an edit, open **Commits**, pick it, and copy the old wording back.
+Open the page's file from the table below, change the words and save. Keep the quotes, commas and `<tags>` around them as they are.
 
 An apostrophe inside `'single quotes'` ends the text early. Type the curly one instead: `’`
 
@@ -41,7 +52,7 @@ An apostrophe inside `'single quotes'` ends the text early. Type the curly one i
 
 ## Change a picture or video
 
-Upload a file with the same name to the same folder, and it replaces the old one.
+Put a file with the same name in the same folder, and it replaces the old one.
 
 - Photos: `src/assets/photos/`
 - Client logos: `public/logos/`
@@ -54,11 +65,7 @@ Without it, the form opens an email draft to support@0db.ai.
 
 ## For developers
 
-Built with Astro, three.js and Lenis. Needs Node 22.23 or newer.
-
-    npm install
-    npm run dev       # http://localhost:4321
-    npm run build     # writes the finished site to dist/
+Built with Astro, three.js and Lenis. `npm run build` writes the finished site to `dist/`, which any static host can serve.
 
 - `src/styles/global.css`: colours, type and shared layout
 - `src/scripts/forms.js`: the 3D shapes. Every shape is the same 2,700 cells, rearranged
